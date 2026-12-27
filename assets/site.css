@@ -52,12 +52,14 @@ h1 { font-size: clamp(29px, 3.5cqw, 40px); letter-spacing: -.04em; line-height: 
 
 /* Bio */
 .bio {
+  /* Start at 675px when there is room for at least 456px of text. */
+  --text-start: clamp(32cqw, 88.48cqw - 456px, 675px);
   display: grid;
   grid-template-columns: 15.36cqw minmax(0, 1fr);
-  gap: var(--bio-gap, 8.25cqw);
+  gap: var(--bio-gap, calc(var(--text-start) - 13.77cqw - 15.36cqw));
   align-items: start;
   padding: 4.5cqw 11.52cqw 7cqw 13.77cqw;
-  font-size: var(--bio-size, 18px);
+  font-size: var(--bio-size, 16px);
   line-height: 1.6;
   letter-spacing: normal;
   color: #101010;
@@ -80,7 +82,6 @@ h1 { font-size: clamp(29px, 3.5cqw, 40px); letter-spacing: -.04em; line-height: 
 }
 .bio p + p, .writing p + p { margin-top: 1em; }
 @media (max-width: 900px) {
-  .bio { font-size: var(--bio-size, 16px); }
   .bio p {
     -webkit-hyphens: auto;
     hyphens: auto;

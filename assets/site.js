@@ -55,7 +55,7 @@ if (preview && (local || new URLSearchParams(location.search).has('tune'))) {
     photoEnd = picture.getBoundingClientRect().right - page.left;
     const mobile = window.matchMedia('(max-width: 640px)').matches;
     start.min = Math.ceil(photoEnd + Math.max(10, width * 0.015));
-    start.max = Math.floor(photoEnd + width * (mobile ? 0.11 : 0.19));
+    start.max = Math.floor(photoEnd + width * (mobile ? 0.11 : 0.24));
     if (gapRatio === null) {
       bio.style.removeProperty('--bio-gap');
       const gap = mobile ? getComputedStyle(picture).marginRight : getComputedStyle(bio).columnGap;
