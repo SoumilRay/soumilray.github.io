@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 308" width="200" height="308" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="200" height="308" fill="#ffda4b"/>
+<text x="19" y="35" font-size="19" font-weight="700" fill="#181818" letter-spacing="-0.04em" text-anchor="start">Don Norman</text>
+<text x="17" y="78" font-size="28" font-weight="800" fill="#181818" letter-spacing="-0.06em" text-anchor="start">The Design</text>
+<text x="17" y="108" font-size="28" font-weight="800" fill="#181818" letter-spacing="-0.06em" text-anchor="start">of Everyday</text>
+<text x="17" y="138" font-size="28" font-weight="800" fill="#181818" letter-spacing="-0.06em" text-anchor="start">Things</text>
+<ellipse cx="112" cy="272" rx="73" ry="6" fill="#e8ab35"/>
+<path d="M97 201 C8 148 9 254 82 244" stroke="#9e1b0f" stroke-width="16" fill="none"/>
+<path d="M97 198 C8 148 9 250 82 241" stroke="#ed3d18" stroke-width="10" fill="none"/>
+<path fill="#d12311" d="M107 213Q65 212 46 171L28 172Q51 245 92 245Z"/>
+<path fill="#fa4a1f" d="M35 173 44 173Q59 207 85 214L79 226Q50 208 35 173"/>
+<path fill="#b91c0c" d="M84 190Q83 216 65 233Q54 252 75 270Q114 278 158 269Q180 248 161 227Q144 209 144 190Z"/>
+<path fill="#f24119" d="M83 190Q87 205 66 231Q54 252 76 266Q148 277 151 248Q155 229 138 209L133 191Z"/>
+<path fill="#ff9160" d="M89 204Q92 213 78 232Q69 246 79 253Q82 241 90 230L99 205Z"/>
+<path fill="#d02210" d="M79 193Q80 185 108 180V173H119V181Q145 184 149 193Z"/>
+<circle cx="113" cy="172" r="8" fill="#aa190e"/>
+<path d="M81 193H147" stroke="#711a10" stroke-width="2" fill="none"/>
+</svg>

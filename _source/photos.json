@@ -1,0 +1,38 @@
+[
+  {
+    "file": "samples.jpg",
+    "tile": 0,
+    "caption": "A taxi in Kolkata",
+    "alt": "A yellow Ambassador passing sunlit shutters"
+  },
+  {
+    "file": "samples.jpg",
+    "tile": 1,
+    "caption": "First light",
+    "alt": "Pink sunlight on the Himalayas"
+  },
+  {
+    "file": "samples.jpg",
+    "tile": 2,
+    "caption": "Chai for two",
+    "alt": "Two glasses of tea casting long shadows"
+  },
+  {
+    "file": "samples.jpg",
+    "tile": 3,
+    "caption": "After the rain",
+    "alt": "A red umbrella on a lantern-lit street"
+  },
+  {
+    "file": "samples.jpg",
+    "tile": 4,
+    "caption": "A morning swim",
+    "alt": "A swimmer cutting through turquoise water"
+  },
+  {
+    "file": "samples.jpg",
+    "tile": 5,
+    "caption": "The sunny spot",
+    "alt": "A ginger cat asleep below bougainvillea"
+  }
+]

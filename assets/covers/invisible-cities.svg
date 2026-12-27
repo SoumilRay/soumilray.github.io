@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 322" width="200" height="322" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="200" height="322" fill="#83c7df"/>
+<text x="100" y="41" font-size="24" font-weight="600" fill="#181818" letter-spacing="-0.05em" text-anchor="middle">Italo Calvino</text>
+<text x="100" y="80" font-size="40" font-weight="800" fill="#fff4d8" letter-spacing="-0.06em" text-anchor="middle">Invisible</text>
+<text x="100" y="118" font-size="41" font-weight="800" fill="#fff4d8" letter-spacing="-0.06em" text-anchor="middle">Cities</text>
+<circle cx="52" cy="165" r="23" fill="#ffe99f"/>
+<path fill="#468695" d="M-6 213 45 168 104 201V331H-6Z"/>
+<path fill="#fff0d3" d="M90 315V182L162 152V326Z"/>
+<path fill="#cb4924" d="M162 152 215 179V331H162Z"/>
+<path fill="#273b45" d="M109 273V222C109 187 145 178 145 209V268Z"/>
+<path fill="#dd6731" d="M109 273V222Q109 208 118 201V266Z"/>
+<path fill="#f4ad66" d="M0 211 57 228V328H0Z"/>
+<path fill="#ac4228" d="M57 228 105 196V324H57Z"/>
+<path fill="#364c56" d="M-1 261 56 240 210 298V330H0Z"/>
+<path fill="#ec693a" d="M34 321v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M34 312l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M45 312v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M45 303l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M56 303v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M56 294l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M67 294v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M67 285l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M78 285v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M78 276l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M89 276v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M89 267l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M100 267v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M100 258l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M111 258v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M111 249l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M122 249v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M122 240l11 -5 59 14-12 5Z"/>
+<path fill="#ec693a" d="M133 240v-9l58 14v10Z"/>
+<path fill="#fff4d8" d="M133 231l11 -5 59 14-12 5Z"/>
+<path fill="#ffe1a4" d="M166 334V246L207 226V334Z"/>
+<path fill="#163544" d="M180 329V287C180 265 200 254 200 276V330Z"/>
+</svg>

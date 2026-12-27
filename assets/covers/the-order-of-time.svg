@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 315" width="200" height="315" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="200" height="315" fill="#253eae"/>
+<text x="16" y="37" font-size="22" font-weight="500" fill="#fff4d8" letter-spacing="-0.04em" text-anchor="start">Carlo Rovelli</text>
+<text x="15" y="79" font-size="34" font-weight="700" fill="#fff4d8" letter-spacing="-0.06em" text-anchor="start">The Order</text>
+<text x="15" y="114" font-size="35" font-weight="700" fill="#fff4d8" letter-spacing="-0.05em" text-anchor="start">of Time</text>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-79 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-72 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-65 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-58 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-51 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-44 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-37 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-30 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-23 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-16 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-9 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(-2 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(5 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(12 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(19 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(26 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(33 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(40 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(47 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(54 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<ellipse cx="100" cy="220" rx="98" ry="39" transform="rotate(61 100 220)" fill="none" stroke="#c9deff" stroke-width="1.15"/>
+<circle cx="97" cy="220" r="20" fill="#ffba35"/>
+<circle cx="151" cy="147" r="8" fill="#ff7443"/>
+<circle cx="41" cy="267" r="5" fill="#fffbef"/>
+</svg>
