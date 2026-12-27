@@ -191,8 +191,11 @@ for (let i = 0; i < photos.length; i += 6) {
         ${photos.slice(i, i + 6).map(print).join('\n        ')}
       </div>`);
 }
-render(nav.Photographs, 'Photographs', 'Photographs', `<main class="photos">
-      <div class="intro"><h1>Photographs</h1></div>
+render(nav.Photographs, 'Photographs', 'Photographs', `<main class="photos gallery">
+      <div class="intro">
+        <h1>Photographs</h1>
+        <p class="credit">Inspired by <a href="https://patrickcollison.com/bookshelf" target="_blank" rel="noopener noreferrer">Patrick Collison’s bookshelf</a></p>
+      </div>
       <div class="photo-wall">
         ${groups.join('\n        ')}
       </div>
