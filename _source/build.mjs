@@ -2,9 +2,16 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const source = dirname(fileURLToPath(import.meta.url));
 const root = dirname(source);
+function versionedAsset(path) {
+  const version = createHash('sha256').update(readFileSync(join(root, path))).digest('hex').slice(0, 12);
+  return path + '?v=' + version;
+}
+const stylesheet = versionedAsset('assets/site.css');
+const script = versionedAsset('assets/site.js');
 const read = file => readFileSync(join(source, file), 'utf8').trim();
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -50,8 +57,8 @@ function render(file, section, title, body) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escape(title)} · Soumil Ray</title>
-  <link rel="stylesheet" href="${prefix}assets/site.css">
-  <script src="${prefix}assets/site.js" defer></script>
+  <link rel="stylesheet" href="${prefix}${stylesheet}">
+  <script src="${prefix}${script}" defer></script>
 </head>
 <body>
   <div class="page">
