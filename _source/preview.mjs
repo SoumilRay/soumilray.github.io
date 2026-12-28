@@ -1,4 +1,4 @@
-// Serve only the public files on loopback. No dependencies or build step.
+// Serve only the public files on loopback. Run the build before previewing.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -10,7 +10,7 @@ const types = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
   '.webp': 'image/webp', '.avif': 'image/avif', '.svg': 'image/svg+xml'
 };
-const site = new URL('../', import.meta.url);
+const site = new URL('../_site/', import.meta.url);
 const server = createServer(async (req, res) => {
   const path = req.url.split('?')[0];
   const file = path === '/' ? 'index.html' : path.slice(1);

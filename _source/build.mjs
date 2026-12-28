@@ -1,5 +1,5 @@
-// No dependencies. Run "node _source/build.mjs" to regenerate the static site.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { loadContent } from './content.mjs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -15,33 +15,19 @@ const script = versionedAsset('assets/site.js');
 const read = file => readFileSync(join(source, file), 'utf8').trim();
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const paragraphs = text => text.split(/\n\s*\n/).map(p => '<p>' + escape(p) + '</p>').join('\n        ');
-
-function entries(folder, fields) {
-  return readdirSync(join(source, folder)).filter(name => name.endsWith('.txt')).map(name => {
-    if (!/^[a-z0-9-]+\.txt$/.test(name)) throw Error('Use a lowercase slug for ' + name);
-    const lines = read(join(folder, name)).replaceAll('\r\n', '\n').split('\n');
-    const item = { slug: name.slice(0, -4) };
-    for (const key of fields) item[key] = lines.shift()?.trim();
-    if (lines.shift() !== '' || !lines.join('').trim() || fields.some(key => !item[key])) {
-      throw Error('Check header fields and blank line in ' + name);
-    }
-    item.body = lines.join('\n');
-    return item;
-  });
+// Only generated files belong in _site. Never clean an unrecognized directory.
+const output = join(root, '_site');
+const marker = join(output, '.generated');
+if (existsSync(output)) {
+  if (!existsSync(marker)) throw Error('Refusing to overwrite an unrecognized _site directory');
+  rmSync(output, { recursive: true });
 }
-
-function asset(folder, filename) {
-  if (!/^[\w.-]+$/.test(filename) || !existsSync(join(root, 'assets', folder, filename))) {
-    throw Error('Missing or invalid asset in ' + folder + ' — ' + filename);
-  }
-  return 'assets/' + folder + '/' + filename;
+mkdirSync(join(output, 'assets'), { recursive: true });
+writeFileSync(marker, '');
+for (const name of ['site.css', 'site.js', 'oak.png', 'paper.png', 'portrait.jpg']) {
+  copyFileSync(join(root, 'assets', name), join(output, 'assets', name));
 }
-
-const books = entries('books', ['title', 'author', 'cover', 'width', 'order'])
-  .sort((a, b) => Number(a.order) - Number(b.order));
-const essays = entries('musings', ['title', 'date']).sort((a, b) => b.date.localeCompare(a.date));
-const photos = JSON.parse(read('photos.json'));
+const { books, essays, photos } = await loadContent(root, output);
 const nav = { Bio: 'index.html', Bookshelf: 'bookshelf.html', Musings: 'musings.html', Photographs: 'photographs.html' };
 
 function render(file, section, title, body) {
@@ -73,7 +59,7 @@ function render(file, section, title, body) {
 </body>
 </html>
 `;
-  const path = join(root, file);
+  const path = join(output, file);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, html);
 }
@@ -104,9 +90,7 @@ render(nav.Bio, 'Bio', 'Bio', `<main class="bio" aria-label="About Soumil Ray">
     </aside>`);
 
 function mountedBook(book, prefix = '') {
-  const size = Number(book.width);
-  if (!(size > 0 && size <= 100 && Number.isFinite(Number(book.order)))) throw Error('Check dimensions and order in ' + book.slug);
-  const path = asset('covers', book.cover);
+  const { width: size, path } = book;
   return `<span class="cover" style="--size:${size}%"><img src="${prefix}${path}" alt=""></span>
           <span class="plank" aria-hidden="true"></span>`;
 }
@@ -137,7 +121,7 @@ for (const book of books) {
           <p class="author">${escape(book.author)}</p>
         </div>
         <div class="writing">
-          ${paragraphs(book.body)}
+          ${book.html}
         </div>
       </article>
     </main>`);
@@ -169,19 +153,16 @@ for (const essay of essays) {
       <article class="prose">
         <h1>${escape(essay.title)}</h1>
         ${time(essay.date, 'long')}
-        ${paragraphs(essay.body)}
+        ${essay.html}
       </article>
     </main>`);
 }
 
-function print({ file, tile, alt, caption }) {
-  const path = asset('photos', file);
-  // The sample photographs share a six-frame contact sheet. Real photos need no tile.
-  const tileClass = tile == null ? '' : ' tile-' + Number(tile);
+function print({ path, alt, title }) {
   return `<figure class="print">
           <div class="paper">
-            <div class="film"><img class="photo${tileClass}" src="${path}" alt="${escape(alt)}" draggable="false"></div>
-            <figcaption>${escape(caption)}</figcaption>
+            <div class="film"><img class="photo" src="${path}" alt="${escape(alt)}" draggable="false"></div>
+            <figcaption>${escape(title)}</figcaption>
           </div>
         </figure>`;
 }
