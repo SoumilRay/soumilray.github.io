@@ -102,7 +102,7 @@ const shelves = books.map(book => `<a class="mount" href="bookshelf/${book.slug}
 render(nav.Bookshelf, 'Bookshelf', 'Bookshelf', `<main class="gallery">
       <div class="intro">
         <h1>Bookshelf</h1>
-        <p class="credit">Inspired by <a href="https://patrickcollison.com/bookshelf" target="_blank" rel="noopener noreferrer">Patrick Collison’s bookshelf</a></p>
+        <p class="credit">Inspired by <a href="https://patrickcollison.com/bookshelf" target="_blank" rel="noopener noreferrer">Patrick Collison’s bookshelf, this is a list of books I've read since late 2026 and recommend.</a></p>
       </div>
       <div class="wall">
         ${shelves}
