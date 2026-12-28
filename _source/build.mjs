@@ -174,7 +174,7 @@ for (let i = 0; i < photos.length; i += 6) {
 render(nav.Photographs, 'Photographs', 'Photographs', `<main class="photos gallery">
       <div class="intro">
         <h1>Photographs</h1>
-        <p class="credit">Inspired by <a href="https://patrickcollison.com/bookshelf" target="_blank" rel="noopener noreferrer">Patrick Collison’s bookshelf</a></p>
+        <p class="credit">My friends tell me I'm a bad photographer. Nevertheless, here are some pictures I'm fond of.</p>
       </div>
       <div class="photo-wall">
         ${groups.join('\n        ')}
