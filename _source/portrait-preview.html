@@ -1,0 +1,145 @@
+<style>
+  .bio-picture { position: relative; aspect-ratio: 4/5; overflow: visible; }
+  @media(min-width:641px) { .bio-picture { width: 100%; } }
+  .portrait-frame, .portrait-window, .portrait-frame img { position: absolute; }
+  .portrait-frame { inset: 0; }
+  .portrait-window { overflow: hidden; }
+  .portrait-frame img { max-width: none; height: auto; }
+  .portrait-window:hover, body:has(.portrait-tools input:focus-visible) .portrait-window,
+  body:has(.portrait-tools input:active) .portrait-window { outline: 1px dashed #ff6618; }
+  .size-preview:not([hidden]) {
+    width: min(700px, calc(100% - 24px));
+    padding: 8px 18px;
+    border-radius: 18px;
+    z-index: 2;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+  }
+  .size-preview .panel-heading {
+    grid-column: 1/-1; display: flex; align-items: center;
+    justify-content: space-between; border-bottom: 1px solid #eee;
+  }
+  .panel-heading select { color: #161616; font: inherit; background: white; border: 0; min-height: 38px; }
+  .portrait-tools { display: contents; }
+  .portrait-tools label { display: grid; grid-template-columns: 5em 1fr 6ch; align-items: center; gap: 6px; }
+  .portrait-tools input { width: 100%; min-width: 0; height: 44px; cursor: ew-resize; }
+  .size-preview [hidden], .size-preview:not([data-mode="text"]) > .adjustment,
+  .size-preview:not([data-mode="text"]) > button, .size-preview[data-mode="text"] .portrait-tools {
+    display: none;
+  }
+  .size-preview[data-mode="text"] > button { grid-column: 1/-1; }
+  .bio:has(+ .size-preview:not([hidden])) { padding-bottom: calc(200px + env(safe-area-inset-bottom)); }
+  @media(max-width:650px) {
+    .size-preview:not([hidden]) { width: min(390px, calc(100% - 18px)); grid-template-columns: 1fr; bottom: 8px; }
+    .bio:has(+ .size-preview:not([hidden])) { padding-bottom: calc(260px + env(safe-area-inset-bottom)); }
+  }
+</style>
+<template id="portrait-panel">
+  <div class="panel-heading">
+    <select aria-label="Adjust">
+      <option value="crop">Pan &amp; zoom photo</option>
+      <option value="frame">Frame position</option>
+      <option value="edges">Display edges</option>
+      <option value="text">Bio text</option>
+    </select>
+    <button type="button">Reset portrait</button>
+  </div>
+  <div class="portrait-tools"></div>
+</template>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const panel = document.querySelector('.size-preview');
+  const slot = document.querySelector('.bio-picture');
+  const image = slot.querySelector('img');
+  const frame = document.createElement('div');
+  const crop = document.createElement('div');
+  frame.className = 'portrait-frame';
+  crop.className = 'portrait-window';
+  slot.append(frame);
+  frame.append(crop);
+  crop.append(image);
+  panel.prepend(document.querySelector('#portrait-panel').content.cloneNode(true));
+  const tools = panel.querySelector('.portrait-tools');
+  const mode = panel.querySelector('select');
+  const reset = panel.querySelector('.panel-heading button');
+  const key = 'soumil.localPortrait.v1';
+  const groups = {
+    crop: [['zoom','Zoom',100,350,112], ['pan','Left / right',-500,500], ['tilt','Up / down',-500,500]],
+    frame: [['x','Left / right',-220,220], ['y','Up / down',-140,260]],
+    edges: [['left','Left',-45,45], ['right','Right',-45,45], ['top','Top',-45,45,6], ['bottom','Bottom',-45,45]]
+  };
+  let values = {};
+  try { values = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+  const inputs = {};
+  function draw() {
+    const w = slot.clientWidth, h = slot.clientHeight;
+    if (!w || !h || !image.naturalWidth) return;
+    const v = values;
+    frame.style.transform = 'translate(' + v.x + 'px,' + (v.y - h * .06) + 'px)';
+    // Edge offsets move the clipping boundary, leaving the image stationary.
+    const left = w * v.left / 100, top = h * v.top / 100;
+    const right = w * v.right / 100, bottom = h * v.bottom / 100;
+    crop.style.inset = top + 'px ' + (-right) + 'px ' + (-bottom) + 'px ' + left + 'px';
+    const cw = w + right - left, ch = h + bottom - top;
+    // At 100% fill the frame. Zoom only the source image behind the crop.
+    const scale = Math.max(Math.max(w, cw) / image.naturalWidth,
+      Math.max(h, ch) / image.naturalHeight) * v.zoom / 100;
+    const iw = scale * image.naturalWidth, ih = scale * image.naturalHeight;
+    function position(id, origin, overflow) {
+      const input = inputs[id];
+      const base = Math.min(0, Math.max(-overflow, origin));
+      input.min = Math.ceil(-overflow - base);
+      input.max = Math.floor(-base);
+      input.disabled = input.min === input.max;
+      input.value = v[id];
+      report(id, input);
+      return base + v[id];
+    }
+    image.style.width = iw + 'px';
+    image.style.left = position('pan', (w - iw) / 2 - left, Math.max(0, iw - cw)) + 'px';
+    image.style.top = position('tilt', (h - ih) * 0.46 - top, Math.max(0, ih - ch)) + 'px';
+  }
+  function report(id, input) {
+    values[id] = input.valueAsNumber;
+    const unit = input.parentElement.dataset.group === 'edges' || id === 'zoom' ? '%' : ' px';
+    input.nextElementSibling.value = input.value + unit;
+    input.setAttribute('aria-valuetext', input.value + unit);
+  }
+  function update(save) {
+    for (const [id, input] of Object.entries(inputs)) report(id, input);
+    draw();
+    if (save) try { localStorage.setItem(key, JSON.stringify(values)); } catch {}
+  }
+  function switchMode() {
+    panel.dataset.mode = mode.value;
+    reset.hidden = mode.value === 'text';
+    for (const label of tools.children) label.hidden = label.dataset.group !== mode.value;
+  }
+  for (const [group, fields] of Object.entries(groups)) {
+    for (const [id, name, min, max, initial = 0] of fields) {
+      const label = document.createElement('label');
+      label.dataset.group = group;
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = min;
+      input.max = max;
+      input.defaultValue = initial;
+      input.value = values[id] ?? initial;
+      input.setAttribute('aria-label', name);
+      inputs[id] = input;
+      label.append(name, input, document.createElement('output'));
+      tools.append(label);
+    }
+  }
+  tools.addEventListener('input', () => update(true));
+  mode.addEventListener('change', switchMode);
+  reset.addEventListener('click', () => {
+    for (const input of Object.values(inputs)) input.value = input.defaultValue;
+    update(true);
+  });
+  switchMode();
+  update(false);
+  image.addEventListener('load', draw);
+  new ResizeObserver(draw).observe(slot);
+});
+</script>

@@ -17,7 +17,12 @@ const server = createServer(async (req, res) => {
   const type = types[extname(file)];
   if (type && /^(?:(?:bookshelf|musings|assets(?:\/covers|\/photos)?)\/)?[a-z0-9_-][\w.-]*$/i.test(file)) {
     try {
-      const data = await readFile(new URL(file, site));
+      let data = await readFile(new URL(file, site));
+      // Local design tools live outside the Pages artifact.
+      if (file === 'index.html') {
+        const controls = await readFile(new URL('./portrait-preview.html', import.meta.url), 'utf8');
+        data = data.toString().replace('</body>', () => controls + '</body>');
+      }
       res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
       res.end(data);
       return;
