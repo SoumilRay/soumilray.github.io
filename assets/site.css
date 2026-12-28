@@ -37,8 +37,8 @@ header {
   content: "";
   position: absolute;
   top: calc(50% + clamp(14px, 1.49cqw, 19px));
-  left: -100vw;
-  right: -.48em;
+  /* Mirror the name's left inset, including the outer margin on wide screens. */
+  inset-inline: calc(1.4cqw - var(--gutter) - max(0px, 50vw - 800px));
   height: 2px;
   background: var(--accent);
   pointer-events: none;
@@ -176,8 +176,19 @@ body:has(.bio)::after {
     transparent 35% 37%, #ffdeb01c 38% 49%, transparent 50% 85%, #80240019 86%);
   filter: blur(1.8cqw);
 }
+.page:has(.wall) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.gallery:has(.wall) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
 .wall {
   display: grid;
+  align-content: start;
   grid-template-columns: repeat(6, 1fr);
   grid-auto-rows: 21.5cqw;
   padding: 3.3cqw 3cqw 6.8cqw;
