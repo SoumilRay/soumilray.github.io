@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { loadContent } from './content.mjs';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,6 +11,7 @@ function versionedAsset(path) {
   const version = createHash('sha256').update(readFileSync(join(root, path))).digest('hex').slice(0, 12);
   return path + '?v=' + version;
 }
+const icon = versionedAsset('assets/matcha.svg');
 const stylesheet = versionedAsset('assets/site.css');
 const script = versionedAsset('assets/site.js');
 const read = file => readFileSync(join(source, file), 'utf8').trim();
@@ -24,13 +26,15 @@ if (existsSync(output)) {
 }
 mkdirSync(join(output, 'assets'), { recursive: true });
 writeFileSync(marker, '');
-for (const name of ['site.css', 'site.js', 'oak.png', 'paper.png', 'portrait.jpg']) {
+for (const name of ['site.css', 'site.js', 'oak.png', 'paper.png', 'portrait.jpg', 'matcha.svg']) {
   copyFileSync(join(root, 'assets', name), join(output, 'assets', name));
 }
+await sharp(join(root, 'assets/matcha.svg'), { density: 288 })
+  .resize(64, 64).png().toFile(join(output, 'assets/matcha.png'));
 const { books, essays, photos } = await loadContent(root, output);
 const nav = { Bio: 'index.html', Bookshelf: 'bookshelf.html', Musings: 'musings.html', Photographs: 'photographs.html' };
 
-function render(file, section, title, body) {
+function render(file, section, body) {
   const prefix = file.includes('/') ? '../' : '';
   const links = Object.entries(nav).map(([name, href]) => {
     const current = name === section ? ' aria-current="' + (file === href ? 'page' : 'location') + '"' : '';
@@ -42,7 +46,9 @@ function render(file, section, title, body) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escape(title)} · Soumil Ray</title>
+  <title>soumil ray</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="${prefix}${icon.replace('.svg', '.png')}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="${prefix}${icon}">
   <link rel="stylesheet" href="${prefix}${stylesheet}">
   <script src="${prefix}${script}" defer></script>
 </head>
@@ -70,7 +76,7 @@ function back(section) {
       </a>`;
 }
 
-render(nav.Bio, 'Bio', 'Bio', `<main class="bio" aria-label="About Soumil Ray">
+render(nav.Bio, 'Bio', `<main class="bio" aria-label="About Soumil Ray">
       <div class="bio-picture"><img src="assets/portrait.jpg" alt=""></div>
       ${read('bio.html').replaceAll('\n', '\n      ')}
     </main>
@@ -98,7 +104,7 @@ const shelves = books.map(book => `<a class="mount" href="bookshelf/${book.slug}
           ${mountedBook(book)}
         </a>`).join('\n        ');
 
-render(nav.Bookshelf, 'Bookshelf', 'Bookshelf', `<main class="gallery">
+render(nav.Bookshelf, 'Bookshelf', `<main class="gallery">
       <div class="intro">
         <h1>Bookshelf</h1>
         <p class="credit">Inspired by <a href="https://patrickcollison.com/bookshelf" target="_blank" rel="noopener noreferrer">Patrick Collison’s bookshelf</a>, this is a list of books I've read since late 2026 and recommend.</p>
@@ -109,7 +115,7 @@ render(nav.Bookshelf, 'Bookshelf', 'Bookshelf', `<main class="gallery">
     </main>`);
 
 for (const book of books) {
-  render('bookshelf/' + book.slug + '.html', 'Bookshelf', book.title, `<main class="reader">
+  render('bookshelf/' + book.slug + '.html', 'Bookshelf', `<main class="reader">
       ${back('Bookshelf')}
       <article class="reading">
         <div class="portrait"><div class="stand">
@@ -139,7 +145,7 @@ const list = essays.map(essay => `<li>
           </a>
         </li>`).join('\n        ');
 
-render(nav.Musings, 'Musings', 'Musings', `<main class="essays">
+render(nav.Musings, 'Musings', `<main class="essays">
       <div class="intro"><h1>Musings</h1></div>
       <ul>
         ${list}
@@ -147,7 +153,7 @@ render(nav.Musings, 'Musings', 'Musings', `<main class="essays">
     </main>`);
 
 for (const essay of essays) {
-  render('musings/' + essay.slug + '.html', 'Musings', essay.title, `<main class="reader">
+  render('musings/' + essay.slug + '.html', 'Musings', `<main class="reader">
       ${back('Musings')}
       <article class="prose">
         <h1>${escape(essay.title)}</h1>
@@ -171,7 +177,7 @@ for (let i = 0; i < photos.length; i += 6) {
         ${photos.slice(i, i + 6).map(print).join('\n        ')}
       </div>`);
 }
-render(nav.Photographs, 'Photographs', 'Photographs', `<main class="photos gallery">
+render(nav.Photographs, 'Photographs', `<main class="photos gallery">
       <div class="intro">
         <h1>Photographs</h1>
         <p class="credit">My friends tell me I'm a bad photographer. Nevertheless, here are some pictures I'm fond of.</p>

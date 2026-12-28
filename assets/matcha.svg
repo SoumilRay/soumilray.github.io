@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Matcha</title>
+  <path d="M24 15C18 9 29 8 25 3M38 15C32 9 43 8 39 3" fill="none" stroke="#789942" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#29442a" stroke-width="4" stroke-linejoin="round">
+    <path d="M20 51H44V59Q32 62 20 59Z" fill="#cbd0a4"/>
+    <path d="M4 29Q5 55 32 56Q59 55 60 29Z" fill="#fff6df"/>
+    <ellipse cx="32" cy="29" rx="28" ry="10.5" fill="#fcf5de"/>
+  </g>
+  <ellipse cx="32" cy="30" rx="24" ry="7.5" fill="#81ad30"/>
+  <path d="M14 30Q18 26 29 26" stroke="#e6f194" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>
