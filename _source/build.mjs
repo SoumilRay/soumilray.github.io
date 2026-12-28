@@ -71,7 +71,7 @@ function back(section) {
 }
 
 render(nav.Bio, 'Bio', 'Bio', `<main class="bio" aria-label="About Soumil Ray">
-      <img class="bio-picture" src="assets/portrait.jpg" alt="" width="720" height="900">
+      <div class="bio-picture"><img src="assets/portrait.jpg" alt=""></div>
       ${read('bio.html').replaceAll('\n', '\n      ')}
     </main>
     <aside class="size-preview" aria-label="Bio typography preview" hidden>

@@ -91,11 +91,23 @@ body:has(.bio)::after {
   color: #101010;
 }
 .bio-picture {
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  object-position: center 46%;
+  position: relative;
+  width: 100%;
+  /* Keep 94% of the 4:5 frame, aligned to the opening capital letters. */
+  aspect-ratio: 4 / 4.7;
+  overflow: hidden;
   margin-top: .4em;
   margin-top: calc((1lh - 1cap) / 2);
+}
+.bio-picture > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 46%;
+  transform-origin: 50% 46%;
+  transform: translateY(-6%) scale(1.12);
 }
 .bio p {
   text-align: left;
