@@ -33,13 +33,14 @@ header {
   line-height: 1.1;
   letter-spacing: -.035em;
 }
-.name::after {
+.name::before {
   content: "";
   position: absolute;
-  top: calc(50% + clamp(14px, 1.49cqw, 19px));
-  /* Mirror the name's left inset, including the outer margin on wide screens. */
-  inset-inline: calc(1.4cqw - var(--gutter) - max(0px, 50vw - 800px));
-  height: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  left: calc(1.4cqw - var(--gutter) - max(0px, 50vw - 800px));
+  width: clamp(6px, 1cqw, 10px);
+  height: 1.35em;
   background: var(--accent);
   pointer-events: none;
 }
