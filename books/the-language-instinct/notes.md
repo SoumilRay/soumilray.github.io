@@ -2,7 +2,6 @@
 title: The Language Instict
 author: Steven Pinker
 order: 10
-width: 64
 ---
 
 Language has always seemed to me a key cornerstone of human evolution, leading me to pick this book. 

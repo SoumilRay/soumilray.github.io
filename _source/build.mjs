@@ -90,8 +90,8 @@ render(nav.Bio, 'Bio', 'Bio', `<main class="bio" aria-label="About Soumil Ray">
     </aside>`);
 
 function mountedBook(book, prefix = '') {
-  const { width: size, path } = book;
-  return `<span class="cover" style="--size:${size}%"><img src="${prefix}${path}" alt=""></span>
+  const { ratio, path } = book;
+  return `<span class="cover" style="--cover-ratio:${ratio}"><img src="${prefix}${path}" alt=""></span>
           <span class="plank" aria-hidden="true"></span>`;
 }
 

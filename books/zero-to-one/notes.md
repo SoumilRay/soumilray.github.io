@@ -2,7 +2,6 @@
 title: Zero to One
 author: Peter Thiel
 order: 10
-width: 64
 ---
 
 Zero to One is a book on building companies that create new things. It focuses on 0 to 1 inventions (technology), as opposed to 1 to n scaling (globalization).

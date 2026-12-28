@@ -47,11 +47,9 @@ export async function loadContent(root, output) {
       .webp({ quality: 90 }).toFile(target);
 
     const { width, height } = await sharp(target).metadata();
-    book.width ??= Math.min(75, Math.round(100 * width / height));
+    book.ratio = width / height;
     book.order ??= 0;
-    if (!Number.isFinite(book.order) || !Number.isFinite(book.width) || book.width <= 0 || book.width > 100) {
-      throw Error(dir + ': check optional order and width numbers');
-    }
+    if (!Number.isFinite(book.order)) throw Error(dir + ': check optional order number');
     books.push(book);
   }
 

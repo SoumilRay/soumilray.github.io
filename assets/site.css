@@ -204,14 +204,18 @@ h1 { font-size: clamp(29px, 3.5cqw, 40px); letter-spacing: -.04em; line-height: 
   position: relative;
   z-index: 1;
   isolation: isolate;
-  width: var(--size);
+  /* Measure each cover against its slab, including on the notes page. */
+  --cover-height: 96cqw;
+  flex: none;
+  height: var(--cover-height);
+  width: calc(var(--cover-height) * var(--cover-ratio));
   margin-bottom: -2.45cqw;
   border-radius: 1.6% 2% 1% 1%;
   background: #efe8d8;
   box-shadow: .2cqw .6cqw .9cqw #38120080, 1.3cqw 1.4cqw 2.3cqw #571c0066,
     4.7cqw 4.3cqw 5cqw #6c240047, 7cqw 5cqw 9cqw #7c270021;
 }
-.cover img { border-radius: inherit; }
+.cover img { height: 100%; object-fit: contain; border-radius: inherit; }
 .cover::before {
   content: "";
   position: absolute;
