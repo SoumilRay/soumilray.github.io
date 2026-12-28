@@ -85,7 +85,6 @@ render(nav.Bio, 'Bio', 'Bio', `<main class="bio" aria-label="About Soumil Ray">
         <input type="range" id="bio-start" step="1">
         <output for="bio-start"></output>
       </div>
-      <label class="last-lines"><input type="checkbox" id="bio-last"> Justify last lines</label>
       <button type="button">Reset</button>
     </aside>`);
 

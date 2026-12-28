@@ -98,22 +98,10 @@ body:has(.bio)::after {
   margin-top: calc((1lh - 1cap) / 2);
 }
 .bio p {
-  text-align: justify;
-  text-justify: inter-word;
+  text-align: left;
   overflow-wrap: anywhere;
 }
-.bio:has(+ .size-preview #bio-last:checked) p {
-  text-align-last: justify;
-  text-wrap: balance;
-}
 .bio p + p, .writing p + p { margin-top: 1em; }
-@media (max-width: 900px) {
-  .bio p {
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    hyphenate-limit-chars: 7 3 3;
-  }
-}
 
 /* Keep the sliders stationary as the text reflows. */
 .size-preview:not([hidden]) {
@@ -121,9 +109,9 @@ body:has(.bio)::after {
   bottom: max(20px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  width: min(824px, calc(100% - 24px));
+  width: min(680px, calc(100% - 24px));
   display: grid;
-  grid-template-columns: 1fr 1fr auto auto;
+  grid-template-columns: 1fr 1fr auto;
   align-items: center;
   gap: 0 22px;
   background: white;
@@ -139,7 +127,6 @@ body:has(.bio)::after {
 .size-preview input { margin: 0; accent-color: var(--accent); }
 .adjustment input { min-width: 0; width: 100%; height: 44px; cursor: ew-resize; }
 .size-preview output { font-variant-numeric: tabular-nums; text-align: right; }
-.last-lines { display: flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; }
 .size-preview button { font: inherit; color: #605c58; background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer; }
 .size-preview button:hover { color: #111; text-decoration: underline var(--accent); text-underline-offset: 4px; }
 @media (min-width: 641px) {
@@ -149,7 +136,7 @@ body:has(.bio)::after {
   }
 }
 @media (max-width: 760px) {
-  .size-preview:not([hidden]) { width: min(374px, calc(100% - 24px)); grid-template-columns: 1fr auto; border-radius: 18px; }
+  .size-preview:not([hidden]) { width: min(374px, calc(100% - 24px)); grid-template-columns: 1fr; border-radius: 18px; }
   .adjustment { grid-column: 1 / -1; }
   .bio:has(+ .size-preview:not([hidden])) { padding-bottom: calc(180px + env(safe-area-inset-bottom)); }
 }

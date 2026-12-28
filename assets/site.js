@@ -28,7 +28,6 @@ if (preview && (local || new URLSearchParams(location.search).has('tune'))) {
   const picture = bio.querySelector('.bio-picture');
   const size = preview.querySelector('#bio-size');
   const start = preview.querySelector('#bio-start');
-  const last = preview.querySelector('#bio-last');
 
   function load(key) {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -49,7 +48,6 @@ if (preview && (local || new URLSearchParams(location.search).has('tune'))) {
 
   let fontSize = Number(load('soumil.bioSize'));
   if (fontSize < 14 || fontSize > 24 || !Number.isFinite(fontSize)) fontSize = null;
-  last.checked = load('soumil.bioLast') === 'true';
   // Store the gap relative to the layout width so it scales across displays.
   let gapRatio = Number(load('soumil.bioGap')) || null;
   let photoEnd;
@@ -87,13 +85,9 @@ if (preview && (local || new URLSearchParams(location.search).has('tune'))) {
     updateStart();
     save('soumil.bioGap', gapRatio);
   });
-  last.addEventListener('change', () => {
-    save('soumil.bioLast', last.checked);
-  });
   preview.querySelector('button').addEventListener('click', () => {
     fontSize = gapRatio = null;
-    last.checked = false;
-    for (const key of ['soumil.bioSize', 'soumil.bioGap', 'soumil.bioLast']) save(key, null);
+    for (const key of ['soumil.bioSize', 'soumil.bioGap']) save(key, null);
     updateText();
     updateStart();
   });
