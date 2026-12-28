@@ -27,9 +27,21 @@ header {
   color: #000;
 }
 .name {
+  position: relative;
+  margin-left: -1.4cqw;
   font-size: clamp(19px, 2.07cqw, 26px);
   line-height: 1.1;
   letter-spacing: -.035em;
+}
+.name::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + clamp(14px, 1.49cqw, 19px));
+  left: -100vw;
+  right: -.48em;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
 }
 nav { display: flex; gap: 3.2cqw; font-size: clamp(14px, 1.49cqw, 19px); }
 nav a { display: flex; align-items: center; position: relative; min-height: 44px; }
@@ -51,6 +63,19 @@ h1 { font-size: clamp(29px, 3.5cqw, 40px); letter-spacing: -.04em; line-height: 
 .intro { padding: max(15px, 1.75cqw) var(--gutter) max(22px, 2.7cqw); }
 
 /* Bio */
+body:has(.bio) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.page:has(.bio) { width: 100%; margin-block: 0; }
+body:has(.bio)::after {
+  content: "";
+  height: clamp(64px, 12svh, 144px);
+  background: var(--paint);
+}
 .bio {
   /* Start at 675px when there is room for at least 456px of text. */
   --text-start: clamp(32cqw, 88.48cqw - 456px, 675px);
