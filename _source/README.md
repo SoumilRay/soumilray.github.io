@@ -19,7 +19,7 @@ Write your notes here.
 Leave a blank line between paragraphs.
 ```
 
-No date needed. The build sizes the cover automatically. JPEG, PNG, WebP, AVIF and SVG covers are supported. Optional header fields include `order: 1` for sorting and `width: 65` for the cover width as a percentage of the shelf. The existing books are samples.
+No date needed. The bookshelf shuffles on each page load. With JavaScript disabled, it uses the optional `order` field and then the title. The build sizes covers automatically. Use `width: 65` to set a cover to 65% of the shelf width. JPEG, PNG, WebP, AVIF and SVG covers are supported.
 
 ## Photographs
 

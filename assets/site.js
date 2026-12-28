@@ -1,3 +1,14 @@
+// Shuffle complete links so keyboard navigation follows the visual shelf order.
+const shelf = document.querySelector('.wall');
+if (shelf && shelf.childElementCount > 1) {
+  const books = Array.from(shelf.children);
+  for (let i = books.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [books[i], books[j]] = [books[j], books[i]];
+  }
+  shelf.replaceChildren(...books);
+}
+
 // Ordinary page links work without JavaScript. Replay the underline on reselection.
 const selected = document.querySelector('nav [aria-current="page"]');
 selected?.addEventListener('click', event => {
