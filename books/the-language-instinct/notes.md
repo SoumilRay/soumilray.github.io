@@ -1,5 +1,5 @@
 ---
-title: The Language Instict
+title: The Language Instinct
 author: Steven Pinker
 order: 10
 ---
