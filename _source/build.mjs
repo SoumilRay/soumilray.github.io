@@ -26,7 +26,7 @@ if (existsSync(output)) {
 }
 mkdirSync(join(output, 'assets'), { recursive: true });
 writeFileSync(marker, '');
-for (const name of ['site.css', 'site.js', 'oak.png', 'paper.png', 'portrait.jpg', 'matcha.svg']) {
+for (const name of ['site.css', 'site.js', 'oak.png', 'paper.png', 'portrait.jpg', 'matcha.svg', 'linkedin.svg', 'github.svg']) {
   copyFileSync(join(root, 'assets', name), join(output, 'assets', name));
 }
 await sharp(join(root, 'assets/matcha.svg'), { density: 288 })
@@ -77,7 +77,17 @@ function back(section) {
 }
 
 render(nav.Bio, 'Bio', `<main class="bio" aria-label="About Soumil Ray">
-      <div class="bio-picture"><img src="assets/portrait.jpg" alt=""></div>
+      <div class="bio-profile">
+        <div class="bio-picture"><img src="assets/portrait.jpg" alt=""></div>
+        <div class="profile-links">
+          <a href="https://www.linkedin.com/in/soumil-ray/">
+            <img src="assets/linkedin.svg" alt="" width="16" height="16">LinkedIn
+          </a>
+          <a href="https://github.com/SoumilRay">
+            <img src="assets/github.svg" alt="" width="16" height="16">GitHub
+          </a>
+        </div>
+      </div>
       ${read('bio.html').replaceAll('\n', '\n      ')}
     </main>
     <aside class="size-preview" aria-label="Bio typography preview" hidden>
