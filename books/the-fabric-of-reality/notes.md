@@ -11,7 +11,7 @@ In this book, David Deutsch proposes that humans can develop a theory of everyth
 Science should not be just about predictions, but also explanations. It's important to understand how the world works.
 
 Is it possible for someone to know everything that has ever been known? Note that this question is different from asking if it's possible to know everything. The answer depends on whether knowledge is getting deeper or broader. By broader, we mean that there are more things to understand. By deeper, we mean that each explanation explains more.
-The author opines that the structure of knowledge is getting deeper faster than it is getting broader, and hence it is indeed possible.
+The author opines that the structure of knowledge is getting deeper faster than it is getting broader, and hence it is indeed possible to know everything that is known.
 
 
 The author believes that the multiverse (multiple universes) exists. His reasoning involves deducing the presence of shadow particles from the interference patterns in a light torch experiment. It is important to note that he defines a universe as the set of all perceptible matter and energy. If defined as the whole of physical reality, there would be, of course, only one universe.
