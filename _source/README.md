@@ -25,7 +25,9 @@ No date needed. The bookshelf shuffles on each page load. With JavaScript disabl
 
 Drop a JPEG, PNG, WebP or AVIF into `photographs/`. The filename without the extension is the caption. Quotation marks, ampersands and dates in the caption are fine. For example, `A walk in Philly, May 2026.jpg` displays “A walk in Philly, May 2026”. Keep captions short. Export HEIC as JPEG first. The build preserves full resolution. Each photo fits inside its Polaroid without cropping or stretching, with paper visible around non-square photos.
 
-For custom ordering, optionally prefix the name with a number and two underscores, like `03__First light.jpg`. Only this prefix is removed. Books and photos without an order come first, alphabetically by title. Numbered entries follow in ascending order. To add an optional image description for screen readers, put it in a matching file such as `03__First light.alt.txt`. Rename or remove it with its photo.
+To give different photos the same caption, use a different number followed by two underscores for each file. Both `07__Kolkata.jpg` and `08__Kolkata.jpg` display “Kolkata”. The prefix also sets the display order. Unnumbered photos appear first, alphabetically by caption. Numbered photos follow in ascending order.
+
+For an optional screen reader description, match the full filename stem, including the prefix. For example, use `07__Kolkata.alt.txt` for `07__Kolkata.jpg`. Rename or remove it with its photo.
 
 ## Musings
 

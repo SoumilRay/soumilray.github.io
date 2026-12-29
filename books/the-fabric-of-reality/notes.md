@@ -4,6 +4,8 @@ author: David Deutsch
 order: 10
 ---
 
+(in progress)
+
 In this book, David Deutsch proposes that humans can develop a theory of everything, a unified worldview emergent from the combination of quantum mechanics, evolution, knowledge, and computation.
 
 Science should not be just about predictions, but also explanations. It's important to understand how the world works.

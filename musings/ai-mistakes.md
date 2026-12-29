@@ -1,5 +1,5 @@
 ---
-title: A Record ofWhen AI Makes Mistakes
+title: A Record of When AI Makes Mistakes
 date: 2026-12-28
 ---
 
@@ -7,9 +7,9 @@ While AI is an immensely powerful tool, one must be mindful of where it can go w
 
 - Adding methodologies that were never discussed (ex. modifying repetition penalty in an LLM probing project)
 
-- Trying to distinguish between different approaches, although they are practically similar, just for the sake of presenting multiple options
+- Trying to distinguish between different approaches, even when they were practically the same, just for the sake of presenting multiple options
 
-- If you're working on a complex problem and your prompts are not highly specific, the model is going to make assumptions. These assumptions, more often than not, are unwanted.
+- If you're working on a complex problem and your prompts are not highly specific, the model is going to make assumptions. These assumptions, more often than not, are counterproductive.
 
 
 - Doing all sorts of silly checks and smoke tests that are not really required - wastes tokens and time
