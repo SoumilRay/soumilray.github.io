@@ -72,8 +72,7 @@ export async function loadContent(root, output) {
     const altPath = join(photoDir, stem + '.alt.txt');
     const alt = existsSync(altPath) ? readFileSync(altPath, 'utf8').trim() : '';
     const data = await sharp(join(photoDir, name)).autoOrient()
-      .resize(1100, 1100, { fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 86 }).toBuffer();
+      .webp({ lossless: true }).toBuffer();
     const id = createHash('sha256').update(data).digest('hex').slice(0, 20);
     const path = 'assets/photos/' + id + '.webp';
     writeFileSync(join(output, path), data);
