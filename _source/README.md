@@ -29,6 +29,10 @@ To give different photos the same caption, use a different number followed by tw
 
 For an optional screen reader description, match the full filename stem, including the prefix. For example, use `07__Kolkata.alt.txt` for `07__Kolkata.jpg`. Rename or remove it with its photo.
 
+Local builds and GitHub Actions each keep a separate cache of lossless WebP copies in `.cache/photos/`. The first build in each environment processes every photo. Subsequent builds reuse matching file contents, even after a rename. The build prints how many photos it reused and processed. Only current photos go into `_site/`.
+
+The local cache is ignored by Git. Old copies can remain after edits or deletions. To reclaim space, delete `.cache/photos/` between builds. The next build recreates it automatically.
+
 ## Musings
 
 Create a file like `musings/an-afternoon.md` using lowercase letters, digits and hyphens. Essays appear newest first. Dates use YYYY-MM-DD.

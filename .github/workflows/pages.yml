@@ -24,6 +24,13 @@ jobs:
           package-manager-cache: false
       - run: npm ci --prefix _source --ignore-scripts --no-audit --no-fund
       - run: node --test _source/build.test.mjs
+      - name: Cache lossless photo conversions
+        uses: actions/cache@v5
+        with:
+          path: .cache/photos
+          key: photos-v1-${{ runner.os }}-${{ hashFiles('_source/content.mjs', '_source/package-lock.json') }}-${{ hashFiles('photographs/*') }}
+          restore-keys: |
+            photos-v1-${{ runner.os }}-${{ hashFiles('_source/content.mjs', '_source/package-lock.json') }}-
       - run: node _source/build.mjs
       - uses: actions/upload-pages-artifact@v5
         with:

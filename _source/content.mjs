@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join, extname, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
@@ -30,6 +30,9 @@ export async function loadContent(root, output) {
   const bookDir = join(root, 'books');
   const essayDir = join(root, 'musings');
   const photoDir = join(root, 'photographs');
+  const cache = join(root, '.cache', 'photos');
+  mkdirSync(cache, { recursive: true });
+  let reused = 0;
   for (const folder of ['covers', 'photos']) mkdirSync(join(output, 'assets', folder), { recursive: true });
 
   for (const folder of list(bookDir).filter(item => item.isDirectory())) {
@@ -71,14 +74,28 @@ export async function loadContent(root, output) {
     if (!title) throw Error(name + ': add a caption to the filename');
     const altPath = join(photoDir, stem + '.alt.txt');
     const alt = existsSync(altPath) ? readFileSync(altPath, 'utf8').trim() : '';
-    const data = await sharp(join(photoDir, name)).autoOrient()
-      .webp({ lossless: true }).toBuffer();
+    const original = readFileSync(join(photoDir, name));
+    // Bump v1 when the photo conversion settings change.
+    const key = createHash('sha256').update('auto-orient-lossless-v1:')
+      .update(JSON.stringify(sharp.versions)).update(original).digest('hex');
+    const cached = join(cache, key + '.webp');
+    let data;
+    if (existsSync(cached)) {
+      data = readFileSync(cached);
+      reused++;
+    } else {
+      data = await sharp(original).autoOrient().webp({ lossless: true }).toBuffer();
+      const pending = cached + '.' + process.pid + '.tmp';
+      writeFileSync(pending, data);
+      renameSync(pending, cached);
+    }
     const id = createHash('sha256').update(data).digest('hex').slice(0, 20);
     const path = 'assets/photos/' + id + '.webp';
     writeFileSync(join(output, path), data);
     photos.push({ title, alt, path, order: Number(prefix?.[1] ?? 0) });
   }
 
+  console.log(`Photos: ${reused} reused, ${photos.length - reused} processed.`);
   return { books: books.sort(compare), photos: photos.sort(compare),
     essays: essays.sort((a, b) => b.date.localeCompare(a.date)) };
 }
