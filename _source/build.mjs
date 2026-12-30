@@ -119,6 +119,7 @@ render(nav.Bookshelf, 'Bookshelf', `<main class="gallery">
       <div class="intro">
         <h1>Bookshelf</h1>
         <p class="credit">Inspired by <a href="https://patrickcollison.com/bookshelf" target="_blank" rel="noopener noreferrer">Patrick Collison’s bookshelf</a>, this is a list of books I've read since late 2026 and recommend.</p>
+        <p class="credit">Click on a book to see my notes.</p>
       </div>
       <div class="wall">
         ${shelves}
