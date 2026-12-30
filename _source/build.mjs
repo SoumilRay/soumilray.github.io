@@ -51,6 +51,7 @@ function render(file, section, body) {
   <link rel="icon" type="image/svg+xml" sizes="any" href="${prefix}${icon}">
   <link rel="stylesheet" href="${prefix}${stylesheet}">
   <script src="${prefix}${script}" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="cec7ed3d-300f-456c-bec4-eae49ca58610" data-domains="soumilray.github.io"></script>
 </head>
 <body>
   <div class="page">
